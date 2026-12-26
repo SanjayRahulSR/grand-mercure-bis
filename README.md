@@ -1,6 +1,6 @@
 # Grand Mercure Mysore · BIS Presentation
 
-Static, offline-capable presentation for GitHub Pages. The public edition excludes interview records, identifying details, and hotel-specific operational findings. The original source files are kept separately.
+Static, offline-capable presentation for GitHub Pages. `index.html` is published from the supplied standalone presentation source.
 
 ## Preview
 

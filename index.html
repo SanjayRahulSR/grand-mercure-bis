@@ -578,7 +578,7 @@ header{background:linear-gradient(#090b10cd,transparent)}
   <button id="home" aria-label="Return to the entrance"></button>
   <div class="tools"><button id="runStay">Book a stay</button><button id="runMap">ERP map</button><button class="study-info" data-open="credits" aria-label="Project credits"><span>Project credits</span><b>i</b></button>
     <button id="motion" aria-pressed="false" aria-label="Reduce motion"><i></i><span>Reduce motion</span></button>
-    <button class="outline" id="skip" aria-label="Skip to Public Edition Notes"><span><span>Skip to </span>Public Edition Notes</span></button>
+    <button class="outline" id="skip" aria-label="Skip to Interview Archive"><span><span>Skip to </span>Interview Archive</span></button>
   </div>
 </header>
 <main>
@@ -593,38 +593,154 @@ header{background:linear-gradient(#090b10cd,transparent)}
 // Photo filenames are relative to assets/photos/. Focal points use CSS object-position.
 // Hotspots use x and y percentages of the displayed stage.
 const STUDY = {
- enter:'Enter the Hotel', credits:'Project credits', ask:'Project background',
- project:'Business Information Systems', team:'Group 6, Section A', school:'SDMIMD · PGDM 2026–28',
- hotel:'Grand Mercure Mysore', operator:'Accor', manager:'Project team', role:'', date:'',
- imageCredits:'Hotel photography and marks are included with permission. Schematic interior illustrations are illustrative and do not represent verified site layouts.',
- gallery:[['01-exterior.jpg','Grand Mercure Mysore at night'],['02-lobby-frontdesk.jpg','Reception and guest seating'],['lobby-reverse.jpg','The lobby from the front desk'],['03-restaurant-pos.jpg','The restaurant at dinner'],['restaurant-day.jpg','Daylight in the dining room']],
- sources:{instagram:'https://www.instagram.com/grandmercuremysore/?hl=en',accor:'https://all.accor.com/hotel/9306/index.en.shtml',grand:'https://www.grandmercure.com/city/mysore/'},
- reception:'Guest services', deskGuide:'Explore guest services and digital hospitality topics.',
- metrics:[['Grand Mercure Mysore','Mysuru, India']], mix:[],
- scenes:[
-  {slug:'entrance',nav:'Entrance',label:'BIS Presentation · Mysuru, India',title:'Step Inside Grand Mercure Mysore: The Digital Guest Experience',photo:'02-lobby-frontdesk.jpg',focus:'65% 50%',frame:'Entrance',shot:'A visual introduction to the hotel and its guest-facing spaces.',hotspots:[['Guest services','desk',64,58]],questions:[]},
-  {slug:'front-desk',nav:'Front Desk',label:'Guest services',title:'The Front Desk',intro:'Explore guest-facing services and the digital tools that can support them.',photo:'02-lobby-frontdesk.jpg',focus:'65% 50%',frame:'Lobby & Front Desk',shot:'A view of the lobby and guest-service area.',hotspots:[['Guest services','desk',63,57],['Guest experience','nor1',78,46]],cards:['opera','resa','nor1'],questions:[]},
-  {slug:'restaurant',nav:'Restaurant',label:'Dining experience',title:'The Restaurant',intro:'Explore hospitality and digital-service considerations in a dining setting.',photo:'03-restaurant-pos.jpg',focus:'70% 48%',frame:'Restaurant',shot:'A view across the restaurant.',hotspots:[['Dining services','pos',69,54]],cards:['pos'],widget:['incident','Service review','Review approved operating procedures'],questions:[]},
-  {slug:'back-office',nav:'Back Office',label:'Business operations',title:'The Back Office',intro:'Consider how digital tools can support finance and inventory workflows.',photo:'04-backoffice-finance.jpg',focus:'64% 50%',frame:'Back Office',shot:'An illustrative view of a hotel back office.',hotspots:[['Finance systems','sun',67,56],['Inventory systems','materials',84,41]],cards:['sun','materials'],widget:['migration','Systems review','Review costs and service requirements'],questions:[]},
-  {slug:'it-center',nav:'IT Command Center',label:'Security, compliance & cloud',title:'IT Command Center',intro:'Explore general topics in security, compliance, and cloud services.',photo:'05-it-server-cloud.jpg',focus:'70% 50%',frame:'IT & Server Room',shot:'An illustrative view of an IT equipment room.',hotspots:[['Technology environment','security',78,34]],cards:['drivers','residency','security'],widget:['ratings','Service review','Topics for management review'],questions:[]},
-  {slug:'recommendations',nav:'Recommendations',label:'Management recommendations',title:'Recommendations',intro:'Strengthening the Digital Future of Grand Mercure Mysore',photo:'05-it-server-cloud.jpg',focus:'70% 50%',frame:'Recommendations',shot:'Recommendations for management consideration.',hotspots:[]},
-  {slug:'public-notes',nav:'Public Edition Notes',label:'Public edition',title:'Public Edition Notes',intro:'This public edition omits interview records, identifying details, and hotel-specific operational findings.'}
- ],
- systems:{
-  opera:['Property management','Property management system','Property-management tools can support reservations, room assignment, and guest-service workflows. This edition does not describe hotel-specific configuration.'],
-  resa:['Reservations','Reservation channels','Reservation tools can help coordinate booking information across guest-service workflows. No hotel-specific integrations are described here.'],
-  nor1:['Guest experience','Guest-service tools','Guest-service tools can support consistent service workflows. No employee or guest records are included in this public edition.'],
-  pos:['Dining services','Point-of-sale systems','Point-of-sale tools can support dining transactions. No hotel-specific transaction or integration details are included here.'],
-  sun:['Finance','Finance systems','Finance systems can support accounting workflows. No hotel-specific configuration or financial results are included here.'],
-  materials:['Inventory','Inventory systems','Inventory tools can support purchasing and stock-control workflows. No hotel-specific inventory data is included here.'],
-  drivers:['Compliance','Data protection drivers','Organizations should review applicable privacy laws and approved data-protection policies.'],
-  residency:['Cloud','Data residency','Cloud-hosting locations should be assessed against applicable laws and approved organizational policies. No hotel-specific hosting locations are disclosed.'],
-  security:['Operations','Security & uptime','Security controls and continuity procedures should be documented and reviewed by authorized teams. No hotel-specific configurations or incident records are included.']
- },
- comparison:{options:['Overview','Considerations'],rows:[],timeline:[]},
- route:[['Location not disclosed',''],['Location not disclosed','']],
- ratings:['Ease of Use','Reliability/Uptime','Reports & Decision Support','Integration','Vendor Support','Value for Money','Vendor Responsiveness'],
- sections:[]
+  enter:'Enter the Hotel', credits:'Project credits', ask:'Ask the IT Manager',
+  project: 'Business Information Systems',
+  team: 'Group 6, Section A',
+  school: 'SDMIMD · PGDM 2026–28',
+  hotel: 'Grand Mercure Mysore',
+  operator: 'Accor',
+  manager: 'Shashi Kumar E',
+  role: 'IT Manager',
+  date: '12/12/2026',
+  imageCredits:'Accor supplied the lobby, restaurant and exterior photographs through its public gallery. The wordmark comes from Grand Mercure and the emblem from the hotel’s Instagram profile. The office and IT room are AI illustrations of the systems discussed in the study.',
+  gallery:[
+    ['01-exterior.jpg','Grand Mercure Mysore at night'],
+    ['02-lobby-frontdesk.jpg','Reception and guest seating'],
+    ['lobby-reverse.jpg','The lobby from the front desk'],
+    ['03-restaurant-pos.jpg','The restaurant at dinner'],
+    ['restaurant-day.jpg','Daylight in the dining room']
+  ],
+  sources:{instagram:'https://www.instagram.com/grandmercuremysore/?hl=en',accor:'https://all.accor.com/hotel/9306/index.en.shtml',grand:'https://www.grandmercure.com/city/mysore/'},
+  reception:'Front desk systems',
+  deskGuide:'Select the reception counter to see how staff handle reservations, check-in and upgrades.',
+  metrics: [['2016','Operating since'],['~150','Employees'],['~₹38 Cr','Turnover · field notes']],
+  mix: [['Leisure',80],['Corporate',20]],
+  scenes: [
+    {
+      slug:'entrance', nav:'Entrance', label:'BIS Field Study  ·  Mysuru, India',
+      title:'Step Inside Grand Mercure Mysore: The Invisible Tech Behind Hospitality',
+      photo:'02-lobby-frontdesk.jpg', focus:'65% 50%', frame:'Entrance',
+      shot:'Approach at eye level. Keep the porte-cochère just right of center and leave space on the left for the title.',
+      hotspots:[['Front desk','desk',64,58]], questions:['hotel','mix','locations']
+    },
+    {
+      slug:'front-desk', nav:'Front Desk', label:'Reservations & upselling',
+      title:'The Front Desk',
+      intro:'A booking reaches reception before the guest does. Follow it from the reservation channel to the room key.',
+      photo:'02-lobby-frontdesk.jpg', focus:'65% 50%', frame:'Lobby & Front Desk',
+      shot:'Face the lobby counter from the guest side. Frame the terminal and check-in area on the right.',
+      hotspots:[['Front desk systems','desk',63,57],['Guest check-in','nor1',78,46]],
+      cards:['opera','resa','nor1'], questions:['legacy','reaction','training','opera','resa','nor1']
+    },
+    {
+      slug:'restaurant', nav:'Restaurant', label:'Dining outlets & cloud POS',
+      title:'The Restaurant',
+      intro:'When a guest charges dinner to a room, the restaurant bill travels straight to the front desk.',
+      photo:'03-restaurant-pos.jpg', focus:'70% 48%', frame:'Restaurant POS',
+      shot:'Shoot across the dining counter with the billing terminal visible in the right foreground.',
+      hotspots:[['Billing terminal','pos',69,54]],
+      cards:['pos'], widget:['incident','Incident spotlight','Resolved within 2 hours'],
+      questions:['glitch','fix','fallback','pos']
+    },
+    {
+      slug:'back-office', nav:'Back Office', label:'Accounting & inventory',
+      title:'The Back Office',
+      intro:'Follow room revenue into the accounts and see how procurement keeps track of stock and costs.',
+      photo:'04-backoffice-finance.jpg', focus:'64% 50%', frame:'Back Office',
+      shot:'Look down the staff corridor toward the finance desks. Keep confidential records out of frame.',
+      hotspots:[['Finance desk','sun',67,56],['Procurement','materials',84,41]],
+      cards:['sun','materials'], widget:['migration','Before vs. after migration','Compare costs & downtime'],
+      questions:['rollout','downtime','cost','sun','materials']
+    },
+    {
+      slug:'it-center', nav:'IT Command Center', label:'Security, compliance & cloud',
+      title:'IT Command Center',
+      intro:'Trace the systems behind a stay, from the hotel network to the cloud.',
+      photo:'05-it-server-cloud.jpg', focus:'70% 50%', frame:'IT & Server Room',
+      shot:'Frame the racks on the right with the aisle in view. Exclude screens, credentials and identifiable data.',
+      hotspots:[['Server room','security',78,34]],
+      cards:['drivers','residency','security'], widget:['ratings','Satisfaction scorecard','5/5 across all six areas'],
+      questions:['drivers','residency','security','continuity','ratings','response']
+    },
+    {
+      slug:'recommendations', nav:'Recommendations', label:'Management recommendations',
+      title:'Recommendations', intro:'Strengthening the Digital Future of Grand Mercure Mysore',
+      photo:'05-it-server-cloud.jpg', focus:'70% 50%', frame:'Recommendations',
+      shot:'Management recommendations based on the field study.',
+      hotspots:[]
+    },
+    {slug:'archive',nav:'Interview Archive',label:'Sections A–K',title:'Interview Archive',
+     intro:'Study notes organized into eleven topics. Questions and answers are paraphrased from the supplied field study brief.'}
+  ],
+  // Each entry is [eyebrow, title, description].
+  systems:{
+    opera:['PMS · v21.09','Oracle OPERA Cloud PMS','OPERA handles reservations, front desk operations, room allocation, billing, housekeeping and guest profiles. The hotel upgraded from on-premise OPERA 5.92 to OPERA Cloud v21.09 at the end of 2024.'],
+    resa:['Reservations','RESA Web & TARS','Accor’s internal web reservation system, RESA Web, connects to TARS, Oracle’s central reservation platform. Bookings from online travel channels sync directly into OPERA PMS.'],
+    nor1:['Upselling','Nor1 (Oracle Hospitality)','Nor1 records the cashier ID for each upsell. The hotel uses these records to recognize staff and award incentives.'],
+    pos:['Cloud POS','Oracle Simphony (MICROS) Cloud POS','Restaurants and dining outlets use Simphony to record sales. Its full integration with OPERA PMS sends room charges directly to the guest’s bill.'],
+    sun:['Accounting','Infor SunSystems','A direct link to OPERA PMS automatically posts hotel revenue to the back-office accounting system.'],
+    materials:['Inventory','Oracle Hospitality Materials Control','The procurement team uses Materials Control to manage purchasing, inventory and cost control.'],
+    drivers:['Compliance','Data protection drivers','The GDPR, India’s Digital Personal Data Protection (DPDP) Act and data protection policies shaped the move to cloud systems.'],
+    residency:['Cloud','Data residency','Accor moved its servers from Frankfurt, Europe, to Mumbai, India, to comply with Indian data laws.'],
+    security:['Operations','Security & uptime','The hotel backs up data twice daily, both on premises and in the cloud. IT monitors backend sessions, and staff follow confidential procedures for guest data. ZPA lets staff use hotspots to keep working during maintenance.']
+  },
+  comparison:{
+    options:['Legacy','Cloud'],
+    rows:[['Annual maintenance charges (AMC)','₹15 Lakh','₹12 Lakh'],['Downtime','16 hours planned','10 hours actual'],['Property management','OPERA 5.92','OPERA Cloud v21.09']],
+    timeline:[['~5 years','Global rollout'],['~6 months','Paris pilot'],['End of 2024','Indian hotels went live'],['1 month','Backend cloud move']]
+  },
+  route:[['Frankfurt','Europe'],['Mumbai','India']],
+  ratings:['Ease of Use','Reliability/Uptime','Reports & Decision Support','Integration','Vendor Support','Value for Money','Vendor Responsiveness'],
+  // A–K is an editorial grouping of the supplied notes. Replace with transcript when available.
+  // Entries are [key, question, answer]. With no third item, use systems[key] above.
+  sections:[
+    ['A','Hotel profile',[
+      ['hotel','How large is the Mysore property?','Grand Mercure Mysore (Accor) has operated since 2016. The hotel employs about 150 people and the field notes estimate annual turnover at about ₹38 crore without specifying a financial year. See Management for dated revenue from public filings.'],
+      ['locations','Where does Grand Mercure operate in India?','India has eight Grand Mercure hotels. Three are in Karnataka, with one in Mysuru and two in Bengaluru at Koramangala 3rd Block and Gopalan Signature Mall, CV Raman Nagar.'],
+      ['mix','Who stays at the hotel?','Leisure guests account for 80% of stays and corporate guests for 20%.']
+    ]],
+    ['B','Records & property management',[
+      ['legacy','Why did you move away from manual and legacy systems?','Ledger books exposed records to forgery, duplication and manipulation, which could lead to audit findings. The manager reported that direct capture in the BIS eliminates data leakage and keeps 8–10+ years of records.'],
+      ['opera','Which property management system does the hotel use?']
+    ]],
+    ['C','Reservations & upselling',[
+      ['resa','How do online reservations reach reception?'],
+      ['nor1','How does the hotel credit an employee for an upsell?']
+    ]],
+    ['D','Staff adoption',[
+      ['reaction','How did staff react?','Staff were enthusiastic. They found the new system faster and more convenient, and felt comfortable using it within one week.'],
+      ['training','How did Oracle train the team?','Oracle provided online training for eight hours a day over two weeks. Front-office and back-office employees attended separate batches.']
+    ]],
+    ['E','Dining & integration',[
+      ['pos','How do restaurant charges reach a guest’s account?'],
+      ['glitch','What went wrong during integration?','During migration, the POS server had connection glitches and some devices went offline.'],
+      ['fix','How did the team resolve the incident?','A dedicated Oracle specialist provided virtual presence and resolved the connection problems within two hours.']
+    ]],
+    ['F','Business continuity',[
+      ['fallback','What happens when the internet goes down?','Each department has a contingency plan. POS and PMS share one plan. Staff switch to manual records during an outage and return to normal operations within two hours.'],
+      ['continuity','How do staff stay connected during maintenance?','The hotel installed ZPA so staff can continue working through hotspots during maintenance.']
+    ]],
+    ['G','Finance & procurement',[
+      ['sun','How does revenue reach the accounts?'],
+      ['materials','What manages procurement and stock?']
+    ]],
+    ['H','Cloud rollout',[
+      ['rollout','How long did migration take?','The global rollout took about five years. A roughly six-month pilot in Paris preceded the Indian hotels’ launch at the end of 2024. The backend cloud move took one month.'],
+      ['downtime','How did actual downtime compare with the plan?','The team allowed 16 hours for the changeover. Actual downtime was 10 hours, ahead of plan.']
+    ]],
+    ['I','Costs & maintenance',[
+      ['cost','What changed financially after the move?','Initial cloud setup costs exceeded estimates by up to 25% but stayed within the overall budget. Annual maintenance charges (AMC) fell from ₹15 Lakh to ₹12 Lakh.']
+    ]],
+    ['J','Data protection & security',[
+      ['drivers','Which data protection requirements influenced the move?'],
+      ['residency','Where did Accor move its servers?'],
+      ['security','How does IT protect guest information and maintain uptime?']
+    ]],
+    ['K','Satisfaction & vendor support',[
+      ['ratings','How did the IT Manager rate the systems?','The manager gave 5/5 for each of the six areas of ease of use, reliability/uptime, reports and decision support, integration, vendor support and value for money.'],
+      ['response','How responsive was the vendor?','The manager rated vendor responsiveness 5/5.']
+    ]]
+  ]
 };
 </script>
 <script>// Original architectural studies. These schematic elevations do not depict the actual building.
@@ -737,9 +853,9 @@ const number=i=>'0'+(i+1);
 const rooms=D.scenes.slice(0,6);
 const questions=Object.fromEntries(D.sections.flatMap(([code,topic,rows])=>rows.map(([id,q,a])=>[id,{code,topic,q,a:a||D.systems[id][2]}])));
 const recommendations=[
- {area:'Protect Revenue',title:'Audit System Integration',icon:'connect',why:'Integration dependencies can create reconciliation risks.',action:'Review approved interfaces and reconcile test transactions across operational and finance workflows.',timeline:'Within 3 months, then quarterly.',owner:'IT & Accounts',benefit:'Help catch transaction mismatches and strengthen revenue accuracy across systems.'},
- {area:'Ensure Business Continuity',title:'Document Migration & Recovery',icon:'database',why:'Recovery procedures are more repeatable when they are documented and tested.',action:'Create and test a centralised recovery manual.',timeline:'Within 3 months.',owner:'IT & Oracle',benefit:'Make recovery steps easier to find, test and repeat when key people or vendors are unavailable.'},
- {area:'Protect Guest Privacy',title:'Guest Data Governance',icon:'shield',why:'Guest-data handling needs clear, approved retention rules.',action:'Map guest-data flows and set approved retention periods aligned with applicable requirements.',timeline:'Before the applicable DPDP compliance deadline.',owner:'IT, Front Office & Accor Legal',benefit:'Clarify where guest data is held and how long it should be retained under approved policy.'},
+ {area:'Protect Revenue',title:'Audit System Integration',icon:'connect',why:'POS connection issues occurred during migration.',action:'Verify transactions between OPERA PMS, Simphony POS and SunSystems.',timeline:'Within 3 months, then quarterly.',owner:'IT & Accounts',benefit:'Help catch transaction mismatches and strengthen revenue accuracy across systems.'},
+ {area:'Ensure Business Continuity',title:'Document Migration & Recovery',icon:'database',why:'Critical migration knowledge may depend on individuals and vendors.',action:'Create and test a centralised recovery manual.',timeline:'Within 3 months.',owner:'IT & Oracle',benefit:'Make recovery steps easier to find, test and repeat when key people or vendors are unavailable.'},
+ {area:'Protect Guest Privacy',title:'Guest Data Governance',icon:'shield',why:'Guest data is retained for 8–10 years.',action:'Map guest data and establish approved retention periods aligned with DPDP requirements.',timeline:'Before the applicable DPDP compliance deadline.',owner:'IT, Front Office & Accor Legal',benefit:'Clarify where guest data is held and how long it should be retained under approved policy.'},
  {area:'Employee Training',title:'Employee Training',icon:'users',summary:'Refresh every six months',why:'New employees and changing procedures can leave gaps in system knowledge.',action:'Conduct refresher training every six months and train new employees.',benefit:'Support consistent, confident system use across departments.'},
  {area:'Employee Feedback',title:'Employee Feedback',icon:'chat',summary:'Survey departments within 3 months',why:'Department-level adoption concerns may not surface through system monitoring alone.',action:'Conduct department-wise software adoption surveys within three months.',benefit:'Give management a clearer view of where staff need additional support.'},
  {area:'Emergency Preparedness',title:'Emergency Preparedness',icon:'bolt',summary:'Practice fallback twice a year',why:'Manual fallback and data re-entry procedures need to be familiar before an outage.',action:'Conduct manual fallback and data re-entry drills twice a year.',benefit:'Help teams practise continuity steps and identify gaps before they are needed.'},
@@ -750,7 +866,7 @@ const recommendations=[
 ];
 function recommendationMarkup(){
  const priority=recommendations.slice(0,3),other=recommendations.slice(3);
- return '<div class="rec-page"><div class="rec-heading"><div><div class="kicker"><i></i>06 / MANAGEMENT RECOMMENDATIONS</div><h2>Recommendations</h2><p>Strengthening the Digital Future of Grand Mercure Mysore</p></div><button class="rec-replay" data-replay>'+icon('replay',16)+'Replay Animation</button></div><section class="rec-priorities" aria-label="Top three priorities">'+priority.map((r,i)=>'<button class="rec-priority" data-open="recommendation-'+i+'" aria-label="'+esc(r.area)+': '+esc(r.title)+'"><span class="rec-priority-top"><i class="rec-icon">'+icon(r.icon,24)+'</i><small>PRIORITY 0'+(i+1)+'</small></span><strong>'+esc(r.area)+'</strong><span class="rec-title">'+esc(r.title)+'</span><span class="rec-meta"><span>'+esc(r.timeline)+'</span><b>'+esc(r.owner)+'</b></span></button>').join('')+'</section><section class="rec-other" aria-label="Other recommendations"><div class="rec-other-heading"><span>OTHER RECOMMENDATIONS</span><small>Click any tile for details</small></div><div class="rec-tiles">'+other.map((r,i)=>'<button class="rec-tile" data-open="recommendation-'+(i+3)+'"><i class="rec-icon">'+icon(r.icon,20)+'</i><span><strong>'+esc(r.title)+'</strong><small>'+esc(r.summary)+'</small></span>'+icon('right',14)+'</button>').join('')+'</div></section><footer class="rec-footer"><strong>Protect Revenue. Ensure Continuity. Safeguard Guest Data.</strong><small>These proposals are for management consideration. Suggested timelines and responsibilities are subject to hotel management approval.</small></footer></div>';
+ return '<div class="rec-page"><div class="rec-heading"><div><div class="kicker"><i></i>06 / MANAGEMENT RECOMMENDATIONS</div><h2>Recommendations</h2><p>Strengthening the Digital Future of Grand Mercure Mysore</p></div><button class="rec-replay" data-replay>'+icon('replay',16)+'Replay Animation</button></div><section class="rec-priorities" aria-label="Top three priorities">'+priority.map((r,i)=>'<button class="rec-priority" data-open="recommendation-'+i+'" aria-label="'+esc(r.area)+': '+esc(r.title)+'"><span class="rec-priority-top"><i class="rec-icon">'+icon(r.icon,24)+'</i><small>PRIORITY 0'+(i+1)+'</small></span><strong>'+esc(r.area)+'</strong><span class="rec-title">'+esc(r.title)+'</span><span class="rec-meta"><span>'+esc(r.timeline)+'</span><b>'+esc(r.owner)+'</b></span></button>').join('')+'</section><section class="rec-other" aria-label="Other recommendations"><div class="rec-other-heading"><span>OTHER RECOMMENDATIONS</span><small>Click any tile for details</small></div><div class="rec-tiles">'+other.map((r,i)=>'<button class="rec-tile" data-open="recommendation-'+(i+3)+'"><i class="rec-icon">'+icon(r.icon,20)+'</i><span><strong>'+esc(r.title)+'</strong><small>'+esc(r.summary)+'</small></span>'+icon('right',14)+'</button>').join('')+'</div></section><footer class="rec-footer"><strong>Protect Revenue. Ensure Continuity. Safeguard Guest Data.</strong><small>These recommendations are based on our field study. Suggested timelines and responsibilities are subject to hotel management approval.</small></footer></div>';
 }
 const heading=(t,cls='')=>'<h2 class="'+cls+'">'+esc(t)+'</h2>';
 function metricStrip(){
@@ -764,7 +880,10 @@ function gallery(i=0){
  const [src,description]=D.gallery[i];
  return '<figure><img alt="'+esc(description)+'" src="'+asset('photos/'+src)+'"><figcaption>'+esc(description)+'</figcaption></figure><div class="filmstrip">'+D.gallery.map(([src,alt],j)=>'<button data-image="'+j+'" aria-label="'+esc(alt)+'" aria-pressed="'+(i===j)+'"><img src="'+asset('photos/'+src)+'" alt=""></button>').join('')+'</div><p class="credit">Photography by <a href="'+D.sources.accor+'" target="_blank" rel="noopener">Accor</a></p>';
 }
-function profile() { return '<div id="gallery">'+gallery()+'</div><p>This public presentation includes approved hotel imagery and general hospitality topics only.</p>'; }function qa(ids,first=false){
+function profile() {
+ return '<div id="gallery">'+gallery()+'</div>'+metricStrip()+'<p>'+esc(questions.locations.a)+'</p><h3>Guest mix</h3><div class="bar"><i style="width:'+D.mix[0][1]+'%"></i></div><div class="spread">'+D.mix.map(([k,v])=>'<span>'+v+'% '+esc(k)+'</span>').join('')+'</div>';
+}
+function qa(ids,first=false){
  return ids.map((key,i)=>{const {q,a}=questions[key];return '<details '+(first&&!i?'open':'')+'><summary>'+esc(q)+icon('plus')+'</summary><p>'+esc(a)+'</p></details>'}).join('');
 }
 function flow(){
@@ -798,7 +917,8 @@ const scenes=all('.scene');
 $('#map').innerHTML='<div class="track"><i></i></div>'+D.scenes.map((s,i)=>'<button data-go="'+i+'" aria-label="'+esc(s.nav)+'"><i>'+icon(stopIcons[i],21)+'</i><span>'+esc(s.nav==='IT Command Center'?'IT Center':s.nav==='Recommendations'?'Recommend.':s.nav)+'</span></button>').join('');
 $('.arrows').innerHTML='<button class="round" aria-label="Previous stop" id="prev">'+icon('left')+'</button><button class="round" aria-label="Next stop" id="next">'+icon('right')+'</button>';
 const archive=D.scenes[6];
-$('#archive').innerHTML='<div class="library"><div class="kicker"><i></i>07 &nbsp; / &nbsp; PUBLIC EDITION</div><h2 id="archive-title">'+esc(archive.title)+'</h2><p>'+esc(archive.intro)+'</p><p>Interview material has been excluded from this public edition.</p><div hidden><input id="query"><select id="topic"><option value=""></option></select><small id="count"></small><button id="expand"></button><div id="results"></div></div><footer><p>'+esc(D.team)+' · '+esc(D.school)+'</p><button data-open="credits">'+D.credits+'</button><button data-go="0">Back to entrance '+icon('up',16)+'</button></footer></div>';function filterArchive(){
+$('#archive').innerHTML='<div class="library"><div class="kicker"><i></i>07 &nbsp; / &nbsp; '+archive.label+'</div><h2 id="archive-title">'+archive.title+'</h2><p>'+esc(D.manager)+' · '+esc(D.role)+' · '+D.date+'</p><p>'+esc(archive.intro)+'</p><div class="filters"><label>'+icon('search')+'<input type="search" id="query" placeholder="Search questions and answers" aria-label="Search questions and answers"></label><select aria-label="Filter by section" id="topic"><option value="">All sections</option>'+D.sections.map(([k,t])=>'<option value="'+k+'">'+k+' · '+esc(t)+'</option>').join('')+'</select></div><div class="spread"><small id="count" aria-live="polite"></small><button id="expand">Expand all</button></div><div id="results"></div><footer><p>'+esc(D.team)+' · '+esc(D.school)+'</p><button data-open="credits">'+D.credits+'</button><button data-open="style">Style tile</button><button data-go="0">Back to entrance '+icon('up',16)+'</button></footer></div>';
+function filterArchive(){
  const query=$('#query').value.toLowerCase().trim().split(/\s+/), section=$('#topic').value;
  let count=0;
  const markup=D.sections.map(([code,t,qs])=>{
@@ -807,7 +927,7 @@ $('#archive').innerHTML='<div class="library"><div class="kicker"><i></i>07 &nbs
  count+=ids.length;
  return ids.length?'<section><h3><b>'+code+'</b>'+esc(t)+'</h3>'+qa(ids)+'</section>':'';
  }).join('');
- $('#results').innerHTML=markup||'<p>Interview material is not included in this public edition.</p>';
+ $('#results').innerHTML=markup||'<p>No matching questions.</p><button class="outline" id="clear">Reset filters</button>';
  $('#count').textContent=count+' question'+(count===1?'':'s');
  $('#expand').hidden=!count;
  $('#expand').textContent='Expand all';
@@ -829,7 +949,13 @@ function compare(i) {
  const m=D.comparison;
  return tabs(m.options,i,'compare')+m.rows.map(([name,before,after])=>'<div class="comparison"><small>'+esc(name)+'</small><strong>'+esc(i?after:before)+'</strong></div>').join('');
 }
-function residency(i){ return '<div class="route"><p>Hosting locations are not disclosed in this public edition.</p></div>'; }function ratingRows(){ return '<p>Guest satisfaction scores are not included in this public edition.</p>'; }function replayRecommendations(){
+function residency(i){
+ return '<div class="route"><svg viewBox="0 0 400 195" aria-label="Schematic route from Frankfurt to Mumbai" role="img"><defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#98835e"/></pattern></defs><path fill="url(#dots)" d="M15 67L38 55 50 17 64 13 60 43 81 23 101 27 137 14 159 34 220 17 257 26 331 11 397 24 380 77 353 94 360 128 334 106 319 127 300 153 291 171 264 116 219 101 202 129 178 147 161 108 138 91 120 86 106 64 89 79 80 59 44 68 40 81 13 78ZM45 86L90 83 128 104 143 137 161 143 136 185 77 180 70 156 23 148 14 118Z"/><path class="arc" d="M73 49 Q216 -22 283 148" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="73" cy="49" r="'+(i?4:8)+'" fill="currentColor"/><circle cx="283" cy="148" r="'+(i?8:4)+'" fill="currentColor"/></svg></div>'+tabs(D.route.map(x=>x[0]),i,'city')+para((i?'Current location · ':'Previous location · ')+D.route[i].join(', '));
+}
+function ratingRows(){
+ return D.ratings.map((v,i)=>'<details class="score"><summary><span>'+esc(v)+'</span><strong>5/5</strong><i></i></summary><p>'+esc(i===5?questions.response.a:questions.ratings.a)+'</p></details>').join('');
+}
+function replayRecommendations(){
  const page=$('#recommendations .rec-page');
  if(!page)return;
  page.classList.remove('play');
@@ -849,12 +975,23 @@ function show(key){
  } else if(key==='frame'){
    title='Photo guide';
    body='<div class="mini">'+architecture(rooms.indexOf(s)).replaceAll(/(glow|pane|mesh)(\d)/g,'$1mini$2')+'</div><h3>Place Grand Mercure Mysore '+esc(s.frame)+' Photo Here — 16:9 landscape</h3>'+para(s.shot)+'<code>assets/photos/'+esc(s.photo)+'</code>';
- } else if(key==='credits'){ title=D.credits; body='<h3>'+esc(D.project)+'</h3>'+para(D.team+' · '+D.school)+para(D.hotel+' ('+D.operator+')')+'<hr><small>Public edition</small>'+para(D.imageCredits)+'<a href="'+D.sources.accor+'" rel="noopener" target="_blank">Explore the Accor gallery ↗</a>'; } else if(key==='style'){} else if(key==='style'){
+ } else if(key==='credits'){
+   title=D.credits;
+   body='<a class="ig" href="'+D.sources.instagram+'" target="_blank" rel="noopener"><img src="'+asset('mysore-instagram.jpg')+'" alt="Grand Mercure Mysore Instagram emblem">@grandmercuremysore '+icon('out',15)+'</a><h3>'+esc(D.project)+'</h3>'+para(D.team+' · '+D.school)+para(D.hotel+' ('+D.operator+')')+'<hr><small>Interview</small><h3>'+esc(D.manager)+'</h3>'+para(D.role+' · '+D.date)+'<hr><small>Image credits</small>'+para(D.imageCredits)+'<a href="'+D.sources.accor+'" rel="noopener" target="_blank">Explore the Accor gallery ↗</a><br>'+'<button class="outline" data-open="style">Style tile '+icon('out')+'</button>';
+ } else if(key==='style'){
    title='Style tile';
    body=logo+'<div class="palette">'+['#0F1115','#C8A96A','#F5F3EF'].map(c=>'<div><i style="background:'+c+'"></i><small>'+c+'</small></div>').join('')+'</div><small>Editorial serif · Georgia</small>'+heading('A guest arrives')+para('System sans · Business Information Systems')+'<code>MONOSPACE / OPERA 21.09</code><div class="actions"><button class="gold" data-go="1">'+D.enter+icon('down')+'</button><button class="muted" data-go="6">Archive '+icon('out')+'</button></div>'+card('opera')+'<div class="mini"><img class="desk-image" src="'+asset('photos/02-lobby-frontdesk.jpg')+'" alt="Grand Mercure Mysore lobby"></div>'+para('Eye-level, 16:9 hotel photography with a clear left margin. Champagne linework marks each empty photo slot.');
- } else if(key==='ask'){ title='Project background'; body=para('Interview records and hotel-specific operational details are not included in this public edition.'); } else if(key==='profile'){} else if(key==='profile'){
+ } else if(key==='ask'){
+   title=D.ask;tag=D.manager+' · '+D.role;body=para(archive.intro)+qa(s.questions,true)+'<button class="outline" data-go="6">Interview Archive '+icon('out')+'</button>';
+ } else if(key==='profile'){
    title='Hotel profile';body=profile()+'<h3>8 hotels in India · 3 in Karnataka</h3>'+para(questions.hotel.a);
- } else if(key==='incident'){ title='Service review'; body=para('Service incidents and interview-derived details are not included in this public edition.'); } else if(key==='migration'){ title='Systems review'; body=para('Hotel-specific migration costs, schedules, and incident records are not included in this public edition.'); } else if(key==='ratings'){} else if(key==='ratings'){
+ } else if(key==='incident'){
+   tag=s.widget[1];title=s.widget[2];
+   body=['glitch','fix','fallback'].map((k,i)=>'<h3>'+['Integration challenge','Resolution','Business continuity'][i]+'</h3>'+para(questions[k].a)).join('');
+ } else if(key==='migration'){
+   title='Before vs. after migration';
+   body='<div id="compare">'+compare(1)+'</div>'+para(questions.cost.a)+para(questions.downtime.a)+'<button class="outline" data-go="6">Interview archive '+icon('out')+'</button><h3>Migration timeline</h3>'+D.comparison.timeline.map(([v,t])=>'<div class="spread row"><span>'+t+'</span><strong>'+v+'</strong></div>').join('');
+ } else if(key==='ratings'){
    title='Satisfaction scorecard';tag=D.manager+' · '+D.role;
    body=ratingRows();
  } else {
